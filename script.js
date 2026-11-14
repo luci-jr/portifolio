@@ -216,6 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
   class ImmersiveAmbientAudioEngine {
     constructor() {
       this.isPlaying = false;
+      this.wasPlayingBeforeHidden = false;
       this.audioCtx = null;
       this.audioMasterGain = null;
       this.mainFilter = null;
@@ -324,6 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     stop() {
       this.isPlaying = false;
+      this.wasPlayingBeforeHidden = false;
       if (!this.audioCtx || !this.audioMasterGain) return;
 
       const now = this.audioCtx.currentTime;
@@ -343,6 +345,41 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         this.fadeAllChords(0.5);
       }, 520);
+    }
+
+    pauseByVisibility() {
+      if (this.isPlaying) {
+        this.wasPlayingBeforeHidden = true;
+        if (this.chordTimer) {
+          clearInterval(this.chordTimer);
+          this.chordTimer = null;
+        }
+        if (this.bellTimer) {
+          clearInterval(this.bellTimer);
+          this.bellTimer = null;
+        }
+        if (this.audioCtx && this.audioCtx.state === 'running') {
+          this.audioCtx.suspend();
+        }
+      }
+    }
+
+    resumeByVisibility() {
+      if (this.wasPlayingBeforeHidden && this.isPlaying) {
+        this.wasPlayingBeforeHidden = false;
+        if (this.audioCtx && this.audioCtx.state === 'suspended') {
+          this.audioCtx.resume().then(() => {
+            this.startAmbientProgression();
+            this.startGentleBells();
+          }).catch(() => {
+            this.startAmbientProgression();
+            this.startGentleBells();
+          });
+        } else {
+          this.startAmbientProgression();
+          this.startGentleBells();
+        }
+      }
     }
 
     toggle() {
@@ -512,6 +549,37 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // Gerenciamento Inteligente de Foco & Visibilidade da Aba
+  // O som só toca enquanto a página estiver ativa (visível e em primeiro plano)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      bgmPlayer.pauseByVisibility();
+    } else {
+      bgmPlayer.resumeByVisibility();
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    bgmPlayer.pauseByVisibility();
+  });
+
+  window.addEventListener('pageshow', () => {
+    if (!document.hidden) {
+      bgmPlayer.resumeByVisibility();
+    }
+  });
+
+  window.addEventListener('blur', () => {
+    // Quando a janela do navegador perde o foco (ex: minimizar ou abrir outro app)
+    bgmPlayer.pauseByVisibility();
+  });
+
+  window.addEventListener('focus', () => {
+    if (!document.hidden) {
+      bgmPlayer.resumeByVisibility();
+    }
+  });
 
   /**
    * Integração com a API Serverless Go (/api/status)
