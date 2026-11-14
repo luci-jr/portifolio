@@ -54,6 +54,7 @@ Este projeto é uma demonstração de engenharia aplicada, micro-interações re
 
 ## 🏆 Projetos em Destaque
 
+- 🤖 [**Nexus Agent Framework**](https://github.com/luci-jr/nexus-agent-framework) — Framework open source de alta performance para orquestração de agentes autônomos e LLMs em Go puro (<20MB RAM), com protocolo MCP nativo (Model Context Protocol v3.1), squad de engenharia e Web Console auto-contido via `go:embed`.
 - ☕ [**Jungle Gaming (Apostas Concorrentes & iGaming)**](https://github.com/luci-jr/desafio-jungle-game) — Serviço financeiro distribuído de alta concorrência em Go 1.26+ com Uber Fx, persistência ACID em PostgreSQL, mensageria AWS SQS FIFO e autenticação OIDC via Keycloak.
 - 🌐 [**Comunidade Tech**](https://github.com/luci-jr/comunidade-tech) — Plataforma web colaborativa para conectar desenvolvedores, impulsionada por Angular moderno e Firebase ([Live Demo](https://comunidade.tech.lucivaldo.cloud/inicio)).
 - ☕ [**API RESTful Go & Synthwave Arcade**](https://github.com/luci-jr/api-rest_e_frontend_em_react) — API REST em Go com Gorilla Mux, PostgreSQL via GORM e front-end React Arcade em Docker Compose.

@@ -92,7 +92,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Exibe/Oculta cards de projetos
     projectCards.forEach(card => {
-      if (category === 'all' || card.dataset.category === category) {
+      const cardCategories = (card.dataset.category || '').split(' ');
+      if (category === 'all' || cardCategories.includes(category)) {
         card.classList.remove('is-hidden');
       } else {
         card.classList.add('is-hidden');
