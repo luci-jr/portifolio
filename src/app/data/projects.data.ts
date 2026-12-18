@@ -142,7 +142,7 @@ export const PROJECTS_DATA: Project[] = [
     id: 'amazon-connect-medsaude',
     title: 'Med+Saúde — Squad Grupo 6',
     description:
-      'Contact Center Omnichannel na AWS (Escola da Nuvem) integrando Amazon Connect, Lex V2, Q in Connect e S3, acompanhado de portal simulador em conformidade com a LGPD.',
+      'Solução de Contact Center omnichannel na AWS para operadora de saúde, integrando atendimento por voz (Polly pt-BR), chat inteligente (Amazon Lex V2 + Q in Connect), armazenamento seguro no S3 e portal simulador do Guia Médico em conformidade com a LGPD.',
     category: 'sysops',
     tag: '🐧 AWS CLOUD / CONTACT CENTER (GRUPO 6)',
     techs: ['Amazon Connect', 'Lex V2', 'Q in Connect', 'Amazon S3'],
