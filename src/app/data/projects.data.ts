@@ -146,6 +146,8 @@ export const PROJECTS_DATA: Project[] = [
     category: 'sysops',
     tag: '🐧 AWS CLOUD / CONTACT CENTER (GRUPO 6)',
     techs: ['Amazon Connect', 'Lex V2', 'Q in Connect', 'Amazon S3'],
+    imageUrl:
+      'https://raw.githubusercontent.com/luci-jr/amazon-connect-medsaude/main/public/images/banner-iara-oficial-v3.png',
     liveUrl: 'https://luci-jr.github.io/amazon-connect-medsaude/',
     liveLabel: 'Demo Online ↗',
     repoUrl: 'https://github.com/luci-jr/amazon-connect-medsaude',
