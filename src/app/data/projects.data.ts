@@ -41,18 +41,6 @@ export const PROJECTS_DATA: Project[] = [
     repoUrl: 'https://github.com/luci-jr/desafio-jungle-game',
   },
   {
-    id: 'api-rest-go-react',
-    title: 'API RESTful Go & Synthwave Arcade',
-    description:
-      'API RESTful robusta em Go 1.22+ com Gorilla Mux, middlewares, CORS e persistência PostgreSQL via GORM, 100% conteinerizada em Docker Compose e integrada a front-end React Retro Arcade.',
-    category: 'backend',
-    tag: '☕ BACKEND / GO REST',
-    techs: ['Go 1.22+', 'GORM', 'PostgreSQL', 'Docker Compose', 'React Retro'],
-    imageUrl:
-      'https://raw.githubusercontent.com/luci-jr/api-rest_e_frontend_em_react/main/assets/react-app-retro.png',
-    repoUrl: 'https://github.com/luci-jr/api-rest_e_frontend_em_react',
-  },
-  {
     id: 'retro-store',
     title: 'Retro Store (Inventário Arcade)',
     description:
@@ -129,13 +117,37 @@ export const PROJECTS_DATA: Project[] = [
     repoUrl: 'https://github.com/luci-jr/jarvas-aws-architecture',
   },
   {
-    id: 'nexus-swarm-hub',
-    title: 'Cluster Nexus Swarm & SysOps Hub',
+    id: 'jambu-core-open',
+    title: 'Jambu Core (Open Source)',
     description:
-      'Próximo projeto de infraestrutura em desenvolvimento: ambiente de orquestração corporativo com Docker Swarm, Traefik v2 (TLS automático), Linux Ubuntu e automações n8n.',
+      'A versão aberta da plataforma de engenharia de software e orquestração de copilotos autônomos em Go 1.22+ puro (<20MB de RAM), com protocolo MCP v3.1 nativo, squad de 10 especialistas e Web Console.',
+    category: 'backend',
+    tag: '☕ BACKEND & IA / AGENT PLATFORM & MCP',
+    techs: ['Go 1.22+', 'MCP v3.1', 'LLM Agents', 'Clean Architecture', 'Web Console'],
+    imageUrl: 'jambu-agent-framework.webp',
+    repoUrl: 'https://github.com/luci-jr/jambu-core-open',
+  },
+  {
+    id: 'jambu-duall-boot',
+    title: 'Jambu Dual Boot',
+    description:
+      'Seletor de boot UEFI universal, seguro e estilizado em estética oriental Nanquim (Sumi-e) para Linux e Windows 10/11, com auto-discovery, Boot Guard e suíte de testes em VM QEMU.',
     category: 'sysops',
-    tag: '🐧 SYSOPS / EM DESENVOLVIMENTO',
-    techs: ['Docker Swarm', 'Traefik v2', 'Linux Ubuntu', 'n8n', 'DevOps'],
-    repoUrl: 'https://github.com/luci-jr',
+    tag: '🐧 SYSOPS / UEFI & BOOT GUARD',
+    techs: ['rEFInd', 'Shell Script', 'UEFI / NVRAM', 'QEMU'],
+    imageUrl: 'https://raw.githubusercontent.com/luci-jr/jambu-duall-boot/main/theme/jambu.png',
+    repoUrl: 'https://github.com/luci-jr/jambu-duall-boot',
+  },
+  {
+    id: 'amazon-connect-medsaude',
+    title: 'Med+Saúde — Squad Grupo 6',
+    description:
+      'Contact Center Omnichannel na AWS (Escola da Nuvem) integrando Amazon Connect, Lex V2, Q in Connect e S3, acompanhado de portal simulador em conformidade com a LGPD.',
+    category: 'sysops',
+    tag: '🐧 AWS CLOUD / CONTACT CENTER (GRUPO 6)',
+    techs: ['Amazon Connect', 'Lex V2', 'Q in Connect', 'Amazon S3'],
+    liveUrl: 'https://luci-jr.github.io/amazon-connect-medsaude/',
+    liveLabel: 'Demo Online ↗',
+    repoUrl: 'https://github.com/luci-jr/amazon-connect-medsaude',
   },
 ];
