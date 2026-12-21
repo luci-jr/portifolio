@@ -331,6 +331,53 @@
       toggleBtn.setAttribute('aria-pressed', String(isEn));
       toggleBtn.setAttribute('title', isEn ? 'Switch language to Portuguese (PT-BR)' : 'Alternar idioma para Inglês (EN)');
     }
+
+    // Tradutor TreeWalker complementar para Certificações, Badges, Experiências e Formações
+    const EXTRA_EN = {
+      'VALIDAR NO CREDLY ↗': 'VERIFY ON CREDLY ↗',
+      'VER CERTIFICADO ↗': 'VIEW CERTIFICATE ↗',
+      'Verificar Badge Oficial no Credly ↗': 'Verify Official Badge on Credly ↗',
+      'Verificar Certificado Oficial Alura (+600h) ↗': 'Verify Official Alura Certificate (+600h) ↗',
+      'IMERSÃO CLOUD (300H)': 'CLOUD IMMERSION (300H)',
+      'CONCLUÍDO • CREDLY': 'COMPLETED • CREDLY',
+      'CERTIFICAÇÃO OFICIAL AWS': 'OFFICIAL AWS CERTIFICATION',
+      'FORMAÇÕES E CURSOS (+600H)': 'TRAINING & COURSES (+600H)',
+      'CERTIFICADO UNIFICADO': 'UNIFIED CERTIFICATE',
+      'AWS re/Start Graduate — Computação em Nuvem': 'AWS re/Start Graduate — Cloud Computing',
+      'Formações em Back-End, Cloud & Front-End': 'Back-End, Cloud & Front-End Tracks',
+      'Programa intensivo de 300 horas com laboratórios práticos em Linux CLI, redes em nuvem (VPC, Subnets, Gateways, Route 53), segurança e governança (IAM, Policies), computação elástica (EC2, Auto Scaling), armazenamento de objetos e blocos (S3, EBS) e bancos de dados gerenciados (RDS).': 'Intensive 300-hour program with hands-on labs in Linux CLI, cloud networking (VPC, Subnets, Gateways, Route 53), security and governance (IAM, Policies), elastic compute (EC2, Auto Scaling), object and block storage (S3, EBS) and managed databases (RDS).',
+      'Certificação internacional oficial da indústria comprovando fluência técnica e domínio fundamental da nuvem AWS: segurança no modelo de responsabilidade compartilhada, infraestrutura global de alta disponibilidade, computação elástica (EC2, Lambda), armazenamento escalável (S3, EBS), redes seguras (VPC), governança e otimização de custos operacionais.': 'Official industry certification proving technical fluency and foundational mastery of AWS Cloud: shared responsibility security model, highly available global infrastructure, elastic compute (EC2, Lambda), scalable storage (S3, EBS), secure networking (VPC), governance and cost optimization.',
+      'Ativa (3 Anos)': 'Active (3 Years)',
+      '300 Horas': '300 Hours',
+      '+600 Horas': '+600 Hours',
+      'VPC & Redes': 'VPC & Networking',
+      'IAM & Segurança': 'IAM & Security',
+      'VPC & Computação': 'VPC & Compute',
+      'Comunidade Belém': 'Belém Community',
+      'DESENVOLVEDOR': 'DEVELOPER',
+      'RESILIENTE': 'RESILIENT'
+    };
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => {
+        const p = n.parentElement;
+        if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.closest('#langToggle')) return NodeFilter.FILTER_REJECT;
+        return n.textContent && n.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    let tn;
+    while ((tn = walker.nextNode())) {
+      if (tn._ptExtra === undefined) tn._ptExtra = tn.textContent;
+      if (!isEn) {
+        if (tn.textContent !== tn._ptExtra) tn.textContent = tn._ptExtra;
+        continue;
+      }
+      const key = tn._ptExtra.replace(/\s+/g, ' ').trim();
+      if (EXTRA_EN[key]) {
+        const lead = (tn._ptExtra.match(/^\s*/) || [''])[0];
+        const trail = (tn._ptExtra.match(/\s*$/) || [''])[0];
+        tn.textContent = lead + EXTRA_EN[key] + trail;
+      }
+    }
   }
 
   function init() {
