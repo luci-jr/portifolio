@@ -332,19 +332,102 @@
       toggleBtn.setAttribute('title', isEn ? 'Switch language to Portuguese (PT-BR)' : 'Alternar idioma para Inglês (EN)');
     }
 
+    // Tradutor completo de Experiências Profissionais (4 cards — HTML 1:1)
+    const EXP_EN = [
+      {
+        badge: 'BACK-END &amp; DEVOPS',
+        period: '01/2025 — 03/2026',
+        title: 'Back-end &amp; DevOps Developer',
+        company: 'Dobem Tech • Belém-PA / Remote',
+        desc: 'Development and evolution of RESTful APIs in <strong>Java 17/21</strong> with <strong>Spring Boot 3</strong>, transactional business rules, authentication via <strong>Spring Security</strong> and persistence with <strong>Spring Data JPA</strong>. Unit and integration testing with <strong>JUnit 5</strong> and <strong>Mockito</strong>. Orchestration and automation of critical workflows via <strong>n8n</strong> integrating Meta WhatsApp Cloud API, Chatwoot and Odoo ERP. Infrastructure operations on <strong>AWS (EC2, S3, RDS)</strong>, container orchestration with <strong>Docker Swarm</strong> via Portainer, secure reverse proxy with <strong>Traefik v2</strong> and <strong>Redis</strong> caching for high availability on production corporate platforms (EVAH, Bira Veículos and Grupo Realme Pay).'
+      },
+      {
+        badge: 'JUNIOR &amp; DEVOPS',
+        period: '08/2023 — 11/2024',
+        title: 'Junior Developer &amp; DevOps',
+        company: 'Cyberethic Solution • Belém-PA',
+        desc: 'Ongoing support of web applications and deployment routines on <strong>AWS (EC2 and S3)</strong>. Creation of <strong>Dockerfiles</strong>, migration of services to <strong>Docker</strong> containers and operational automation in the <strong>Linux Ubuntu</strong> terminal using <strong>Shell Scripts</strong>. Relational modeling and analytical SQL queries on <strong>PostgreSQL</strong>.'
+      },
+      {
+        badge: 'OPERATIONAL LEADERSHIP',
+        period: '2006 — 2023 (15+ YEARS)',
+        title: 'Head Chef &amp; High-Pressure Leadership',
+        company: 'Professional Gastronomy • Horeca Sector',
+        desc: 'Over 15 years leading teams in extremely demanding, fast-paced environments serving hundreds of simultaneous orders with zero tolerance for delays or failure. That experience forged core strengths for software engineering: emotional resilience under stress, agile crisis leadership, pragmatic problem-solving and the discipline of <em>mise en place</em> (planning, systematic preparation and operational governance).'
+      },
+      {
+        badge: 'INFRASTRUCTURE &amp; NETWORKS',
+        period: '2002 — 2006',
+        title: 'IT &amp; Local Network Technician',
+        company: 'Interconect • Belém-PA',
+        desc: 'Hands-on hardware assembly, physical diagnostics and corrective/preventive maintenance of PCs, motherboards, memory and printers. Physical and logical structuring of wired local networks (LAN, structured cabling and crimping), router/switch configuration on the <strong>TCP/IP</strong> stack and OS administration — building a deep understanding of how computers work under the hood.'
+      }
+    ];
+    document.querySelectorAll('#experiencias .experience-card').forEach((card, idx) => {
+      if (!ptCache.expCards) ptCache.expCards = [];
+      if (!ptCache.expCards[idx]) {
+        ptCache.expCards[idx] = {
+          badge: card.querySelector('.exp-role-badge')?.innerHTML,
+          period: card.querySelector('.exp-period')?.textContent,
+          title: card.querySelector('.exp-title')?.innerHTML,
+          company: card.querySelector('.exp-company')?.innerHTML,
+          desc: card.querySelector('.exp-desc')?.innerHTML
+        };
+      }
+      const d = isEn ? EXP_EN[idx] : ptCache.expCards[idx];
+      if (!d) return;
+      const b = card.querySelector('.exp-role-badge');
+      const p = card.querySelector('.exp-period');
+      const t = card.querySelector('.exp-title');
+      const c = card.querySelector('.exp-company');
+      const desc = card.querySelector('.exp-desc');
+      if (b && d.badge != null) b.innerHTML = d.badge;
+      if (p && d.period != null) p.textContent = d.period;
+      if (t && d.title != null) t.innerHTML = d.title;
+      if (c && d.company != null) c.innerHTML = d.company;
+      if (desc && d.desc != null) desc.innerHTML = d.desc;
+    });
+
+    // Tradutor completo das descrições HTML dos 5 cards de Formações & Eventos
+    const EDU_DESC_EN = [
+      null, // card 1 (já coberto)
+      null, // card 2 (já coberto)
+      'Over 600 hours of continuous training with hands-on projects covering: <strong>Back-End</strong> (Java OOP, Spring Boot 3, Spring Data JPA, Go 1.22+, Oracle DB and PostgreSQL), <strong>DevOps &amp; Cloud</strong> (Linux Ubuntu, Git/GitHub, AWS Lightsail, EC2, RDS and Docker) and <strong>Front-End</strong> (Angular, TypeScript, Signals, HTML5 and CSS Grid/Flexbox).',
+      '64-hour hands-on program by Escola da Nuvem (certificate #<code>KWUY4JYZZKFDU</code>) paired with 5 official AWS Knowledge badges: configuring and administering cloud contact centers, bots with <strong>Amazon Lex</strong>, automated generative-AI flows (<strong>AI Fundamentals</strong>), <strong>Communications Specialist</strong>, <strong>Connect Developer</strong> (APIs and Lambda), <strong>Outbound Communications</strong> and <strong>Amazon Connect Fundamentals</strong>.',
+      'Active participation and in-person immersion with talks by cloud architects and engineers in the Amazon region. Hands-on discussions covering corporate migration cases, serverless microservices, infrastructure resilience and governance under the AWS Well-Architected Framework.'
+    ];
+    document.querySelectorAll('#formacoes .education-card').forEach((card, idx) => {
+      if (!ptCache.eduDescs) ptCache.eduDescs = [];
+      const descEl = card.querySelector('.edu-desc');
+      if (!descEl) return;
+      if (ptCache.eduDescs[idx] === undefined) ptCache.eduDescs[idx] = descEl.innerHTML;
+      if (EDU_DESC_EN[idx]) {
+        descEl.innerHTML = isEn ? EDU_DESC_EN[idx] : ptCache.eduDescs[idx];
+      }
+    });
+
     // Tradutor TreeWalker complementar para Certificações, Badges, Experiências e Formações
     const EXTRA_EN = {
       'VALIDAR NO CREDLY ↗': 'VERIFY ON CREDLY ↗',
       'VER CERTIFICADO ↗': 'VIEW CERTIFICATE ↗',
       'Verificar Badge Oficial no Credly ↗': 'Verify Official Badge on Credly ↗',
       'Verificar Certificado Oficial Alura (+600h) ↗': 'Verify Official Alura Certificate (+600h) ↗',
+      'Validar Badges no Credly ↗': 'Verify Badges on Credly ↗',
+      'Validar Certificado Escola da Nuvem ↗': 'Verify Escola da Nuvem Certificate ↗',
       'IMERSÃO CLOUD (300H)': 'CLOUD IMMERSION (300H)',
       'CONCLUÍDO • CREDLY': 'COMPLETED • CREDLY',
       'CERTIFICAÇÃO OFICIAL AWS': 'OFFICIAL AWS CERTIFICATION',
       'FORMAÇÕES E CURSOS (+600H)': 'TRAINING & COURSES (+600H)',
       'CERTIFICADO UNIFICADO': 'UNIFIED CERTIFICATE',
+      'ESPECIALIZAÇÃO AWS (5 BADGES • 64H)': 'AWS SPECIALIZATION (5 BADGES • 64H)',
+      'COMUNIDADE & NETWORKING': 'COMMUNITY & NETWORKING',
+      'PRESENCIAL • 4 HORAS': 'IN-PERSON • 4 HOURS',
       'AWS re/Start Graduate — Computação em Nuvem': 'AWS re/Start Graduate — Cloud Computing',
       'Formações em Back-End, Cloud & Front-End': 'Back-End, Cloud & Front-End Tracks',
+      'Amazon Connect: Trilha AWS & Formação Especializada': 'Amazon Connect: AWS Track & Specialized Training',
+      '7º Meetup AWS User Group Belém': '7th AWS User Group Belém Meetup',
+      'AWS User Group Belém (Comunidade Oficial)': 'AWS User Group Belém (Official Community)',
+      'Alura Cursos Online de Tecnologia': 'Alura Online Tech Courses',
       'Programa intensivo de 300 horas com laboratórios práticos em Linux CLI, redes em nuvem (VPC, Subnets, Gateways, Route 53), segurança e governança (IAM, Policies), computação elástica (EC2, Auto Scaling), armazenamento de objetos e blocos (S3, EBS) e bancos de dados gerenciados (RDS).': 'Intensive 300-hour program with hands-on labs in Linux CLI, cloud networking (VPC, Subnets, Gateways, Route 53), security and governance (IAM, Policies), elastic compute (EC2, Auto Scaling), object and block storage (S3, EBS) and managed databases (RDS).',
       'Certificação internacional oficial da indústria comprovando fluência técnica e domínio fundamental da nuvem AWS: segurança no modelo de responsabilidade compartilhada, infraestrutura global de alta disponibilidade, computação elástica (EC2, Lambda), armazenamento escalável (S3, EBS), redes seguras (VPC), governança e otimização de custos operacionais.': 'Official industry certification proving technical fluency and foundational mastery of AWS Cloud: shared responsibility security model, highly available global infrastructure, elastic compute (EC2, Lambda), scalable storage (S3, EBS), secure networking (VPC), governance and cost optimization.',
       'Ativa (3 Anos)': 'Active (3 Years)',
@@ -354,6 +437,14 @@
       'IAM & Segurança': 'IAM & Security',
       'VPC & Computação': 'VPC & Compute',
       'Comunidade Belém': 'Belém Community',
+      'Liderança de Equipes': 'Team Leadership',
+      'Gestão de Crises': 'Crisis Management',
+      'Resiliência': 'Resilience',
+      'Resolução de Problemas': 'Problem Solving',
+      'Redes Locais (LAN)': 'Local Networks (LAN)',
+      'Pilha TCP/IP': 'TCP/IP Stack',
+      'Diagnóstico Físico': 'Hardware Diagnostics',
+      'Sistemas Operacionais': 'Operating Systems',
       'DESENVOLVEDOR': 'DEVELOPER',
       'RESILIENTE': 'RESILIENT'
     };
