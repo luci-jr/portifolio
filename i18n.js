@@ -1,6 +1,7 @@
 /* ==========================================================================
    Lucivaldo Junior — Portfólio: Módulo de Internacionalização (PT-BR / EN)
-   UX integrada à barra .system-controls (Âmbar Gold / Dark & Light Mode)
+   Tradução completa 1:1 de Header, Hero, Minha História, Filtros, 11 Cards,
+   Seções, Sidebar e Rodapé com cache PT-BR fiel e persistência em localStorage.
    ========================================================================== */
 (function () {
   'use strict';
@@ -11,13 +12,8 @@
     docTitle: 'Lucivaldo Junior - Portfolio - Software Developer',
     metaDesc: 'Portfolio of Lucivaldo Junior — Front-end (Angular), Back-end (Java/Go), SysOps and Game Dev.',
     navMenuLabel: 'MENU',
-    navMenuTitle: 'Open Sidebar Navigation',
     brandTag: 'PORTFOLIO',
     homeLabel: 'HOME',
-    homeTitle: 'Go to Home',
-    themeTitle: 'Toggle Light / Dark Mode',
-    audioTitle: 'Toggle Immersive Soundtrack (Ambient Chill)',
-    crtTitle: 'Toggle CRT Scanlines',
     heroTitleHtml: 'From Kitchen Chef to Software Developer: building <span class="highlight-tech">systems</span>, <span class="highlight-tech">infrastructure</span> and <span class="nowrap-end"><span class="highlight-tech">AI</span>.</span>',
     metaLabels: [
       '<span class="key-symbol">&gt;</span> ROLE:',
@@ -34,7 +30,6 @@
       '<span class="bio-pulse-dot"></span> AVAILABLE'
     ],
     cvBtn: 'DOWNLOAD RESUME (PDF)',
-    cvTitle: 'Download Updated Resume (PDF)',
     heroDescHtml: `
       <p class="hero-desc-p">
         My career is defined by a strategic transition into Technology, backed by <strong class="highlight-tech">over 15 years of leadership in high-pressure operational environments as a Head Chef</strong>. That background forged critical skills for mission-critical software engineering: <span class="desc-pill">resilience under pressure</span>, <span class="desc-pill">strict discipline</span>, <span class="desc-pill">agile crisis management</span> and relentless focus on high-quality, on-time deliveries.
@@ -69,6 +64,81 @@
         subtitle: 'Have a project in mind, looking for consulting or want to chat about new opportunities?'
       }
     },
+    filters: {
+      all: '⚡ ALL',
+      frontend: '🌐 FRONT-END',
+      backend: '☕ BACKEND',
+      sysops: '🐧 SYSOPS',
+      gamer: '🕹️ GAMER'
+    },
+    projects: [
+      {
+        tag: '🌐 FRONTEND / COMMUNITY',
+        title: 'Comunidade Tech',
+        desc: 'Complete collaborative platform designed to guide, centralize and accelerate the journey of newcomers entering the Information Technology field.',
+        actions: ['Open Platform 🌐', 'GitHub ↗']
+      },
+      {
+        tag: '☕ BACKEND / CONCURRENT SYSTEMS & IGAMING',
+        title: 'Jungle Gaming (Concurrent Wagering & iGaming)',
+        desc: 'High-concurrency distributed financial service for iGaming bet processing built in Go 1.26+ with Uber Fx, ACID persistence in PostgreSQL (Row-Level Locking & Triggers), AWS SQS FIFO messaging and OIDC auth via Keycloak.',
+        actions: ['GitHub ↗']
+      },
+      {
+        tag: '☕ BACKEND / GO MVC',
+        title: 'Retro Store (Arcade Inventory)',
+        desc: 'Retro inventory web application built in Go (Golang) with MVC architecture, native HTTP routing, PostgreSQL relational database and Docker containerization.',
+        actions: ['GitHub ↗']
+      },
+      {
+        tag: '☕ BACKEND / GO CORE',
+        title: 'Retro Bank (Core Banking CLI)',
+        desc: 'Terminal core-banking simulator built in Go, focused on applying Object-Oriented concepts, Structs, Interfaces and business rules with concurrency.',
+        actions: ['GitHub ↗']
+      },
+      {
+        tag: '☕ BACKEND / CONCURRENCY',
+        title: 'Website Monitor & Uptime',
+        desc: 'HTTP service resilience and uptime monitor in Go with a terminal dashboard, automated periodic checks, structured logging and lightweight file persistence.',
+        actions: ['GitHub ↗']
+      },
+      {
+        tag: '🕹️ GAMER / WASM',
+        title: 'Égua Mano Gamer (WASM)',
+        desc: '2D retro arcade platformer with custom physics, cultural theme inspired by Belém do Pará, 16-bit pixel art and native compilation to WebAssembly at 60 FPS in the browser.',
+        actions: ['Play Now 🕹️', 'GitHub ↗']
+      },
+      {
+        tag: '🕹️ GAMER / ANGULAR 19',
+        title: 'Coleção Retro (Arcade Organizer)',
+        desc: 'Classic game manager and organizer built to practice modern Angular 19 features (Signals and Control Flow), styled with a dark neon arcade theme.',
+        actions: ['GitHub ↗']
+      },
+      {
+        tag: '🐧 SYSOPS / AWS CLOUD',
+        title: "Startup Jarva's (AWS Architecture)",
+        desc: 'Serverless AWS solution for secure, scalable SaaS document storage combining authentication, multi-tenant isolation, temporary access and Infrastructure as Code.',
+        actions: ['GitHub: AWS IaC ↗']
+      },
+      {
+        tag: '☕ BACKEND & AI / AGENT PLATFORM & MCP',
+        title: 'Jambu Core (Open Source)',
+        desc: 'Open-source edition of the software engineering and autonomous agent orchestration platform in pure Go 1.22+ (<20MB RAM), implementing native MCP v3.1, a 10-specialist AI squad and an embedded Web Console via go:embed.',
+        actions: ['GitHub: Jambu Open ↗']
+      },
+      {
+        tag: '🐧 SYSOPS / UEFI & BOOT GUARD',
+        title: 'Jambu Dual Boot',
+        desc: 'Universal, safe Sumi-e ink-themed UEFI boot selector for Linux and Windows 10/11 featuring auto-discovery, Boot Guard and a QEMU VM test suite.',
+        actions: ['GitHub ↗']
+      },
+      {
+        tag: '🐧 AWS CLOUD / CONTACT CENTER (GROUP 6)',
+        title: 'Med+Saúde — Squad Group 6',
+        desc: 'Omnichannel AWS Contact Center solution for a healthcare provider, integrating voice (Polly pt-BR), smart chat (Amazon Lex V2 + Q in Connect), secure S3 storage and an LGPD-compliant Medical Guide simulator portal.',
+        actions: ['Live Demo ↗', 'GitHub ↗']
+      }
+    ],
     aboutBadge: 'STORY &amp; PURPOSE',
     aboutHighlight: 'WHERE I CAME FROM &amp; WHERE I AM',
     aboutPeriod: 'SINCE 2002',
@@ -89,9 +159,9 @@
         As I advance, I build <strong>practical and experimental projects</strong> to validate hypotheses, test concepts in real environments and grow my engineering maturity. Right now, my primary focus is <strong>Back-end development</strong> with <strong>Java 21 (Spring Boot 3)</strong>, <strong>Go (Golang)</strong>, databases, <strong>cloud</strong> and <strong>automation</strong>.
       </p>
     `,
+    footerHtml: '© 2026 <a href="https://github.com/luci-jr" target="_blank" rel="noopener noreferrer" class="footer-author-link" title="Visit Lucivaldo Junior GitHub">Lucivaldo Junior</a> — Built with Angular 21, TypeScript &amp; Go | Belém do Pará - Brazil',
     sidebar: {
       collapse: 'COLLAPSE',
-      collapseTitle: 'Collapse Sidebar Menu',
       role: 'BACK-END &amp; SYSOPS DEVELOPER',
       links: [
         'My Story',
@@ -105,7 +175,6 @@
     }
   };
 
-  // Cache do conteúdo original PT-BR para reversão perfeita
   const ptCache = {};
 
   function captureOriginalPt() {
@@ -114,24 +183,18 @@
     const metaDesc = document.querySelector('meta[name="description"]');
     ptCache.metaDesc = metaDesc ? metaDesc.getAttribute('content') : '';
 
-    const setText = (sel) => {
-      const el = document.querySelector(sel);
-      return el ? el.textContent : null;
-    };
-    const setHtml = (sel) => {
-      const el = document.querySelector(sel);
-      return el ? el.innerHTML : null;
-    };
+    const getText = (sel) => document.querySelector(sel)?.textContent ?? null;
+    const getHtml = (sel) => document.querySelector(sel)?.innerHTML ?? null;
 
-    ptCache.navMenuLabel = setText('.nav-menu-label');
-    ptCache.brandTag = setText('.brand-portfolio-tag');
-    ptCache.homeLabel = setText('.home-label');
-    ptCache.heroTitleHtml = setHtml('#heroTitle');
-    ptCache.heroDescHtml = setHtml('#heroDesc');
+    ptCache.navMenuLabel = getText('.nav-menu-label');
+    ptCache.brandTag = getText('.brand-portfolio-tag');
+    ptCache.homeLabel = getText('.home-label');
+    ptCache.heroTitleHtml = getHtml('#heroTitle');
+    ptCache.heroDescHtml = getHtml('#heroDesc');
     ptCache.metaLabels = Array.from(document.querySelectorAll('.avatar-quick-meta .meta-label')).map((el) => el.innerHTML);
     ptCache.metaVals = Array.from(document.querySelectorAll('.avatar-quick-meta .meta-val')).map((el) => el.innerHTML);
-    ptCache.cvHero = setText('.hero-cv-download-btn span');
-    ptCache.cvSidebar = setText('.sidebar-cv-btn span');
+    ptCache.cvHero = getText('.hero-cv-download-btn span');
+    ptCache.cvSidebar = getText('.sidebar-cv-btn span');
 
     ptCache.sections = {};
     ['sobre', 'projetos', 'stacks', 'experiencias', 'formacoes', 'contato'].forEach((id) => {
@@ -143,16 +206,32 @@
       };
     });
 
-    ptCache.aboutBadge = setHtml('.trajectory-badge');
-    ptCache.aboutHighlight = setHtml('.trajectory-highlight');
-    ptCache.aboutPeriod = setText('.trajectory-period');
-    ptCache.aboutBodyHtml = setHtml('.trajectory-body');
+    ptCache.filters = {};
+    document.querySelectorAll('.project-filters .filter-btn').forEach((btn) => {
+      ptCache.filters[btn.dataset.filter] = btn.textContent;
+    });
+
+    ptCache.projects = Array.from(document.querySelectorAll('#projectsGrid .project-card')).map((card) => ({
+      tag: card.querySelector('.card-tag')?.innerHTML || '',
+      title: card.querySelector('.card-title')?.textContent || '',
+      desc: card.querySelector('.card-desc')?.textContent || '',
+      actions: Array.from(card.querySelectorAll('.card-actions a')).map((a) => {
+        const sp = a.querySelector('span');
+        return sp ? sp.textContent : a.textContent;
+      })
+    }));
+
+    ptCache.aboutBadge = getHtml('.trajectory-badge');
+    ptCache.aboutHighlight = getHtml('.trajectory-highlight');
+    ptCache.aboutPeriod = getText('.trajectory-period');
+    ptCache.aboutBodyHtml = getHtml('.trajectory-body');
+    ptCache.footerHtml = getHtml('.footer-text');
 
     ptCache.sidebar = {
-      collapse: setText('.collapse-label'),
-      role: setHtml('.sidebar-role'),
+      collapse: getText('.collapse-label'),
+      role: getHtml('.sidebar-role'),
       links: Array.from(document.querySelectorAll('.sidebar-nav-link .nav-text')).map((el) => el.innerHTML),
-      footer: setText('.sidebar-meta-text')
+      footer: getText('.sidebar-meta-text')
     };
 
     ptCache.captured = true;
@@ -208,10 +287,34 @@
       if (subEl) subEl.textContent = data.subtitle;
     });
 
+    document.querySelectorAll('.project-filters .filter-btn').forEach((btn) => {
+      const k = btn.dataset.filter;
+      const val = isEn ? EN_TEXT.filters[k] : ptCache.filters[k];
+      if (val) btn.textContent = val;
+    });
+
+    document.querySelectorAll('#projectsGrid .project-card').forEach((card, idx) => {
+      const p = isEn ? EN_TEXT.projects[idx] : ptCache.projects[idx];
+      if (!p) return;
+      const tagEl = card.querySelector('.card-tag');
+      const titleEl = card.querySelector('.card-title');
+      const descEl = card.querySelector('.card-desc');
+      if (tagEl) tagEl.textContent = p.tag;
+      if (titleEl) titleEl.textContent = p.title;
+      if (descEl) descEl.textContent = p.desc;
+      card.querySelectorAll('.card-actions a').forEach((a, ai) => {
+        if (!p.actions || p.actions[ai] === undefined) return;
+        const sp = a.querySelector('span');
+        if (sp) sp.textContent = p.actions[ai];
+        else a.textContent = p.actions[ai];
+      });
+    });
+
     setHtml('.trajectory-badge', isEn ? EN_TEXT.aboutBadge : ptCache.aboutBadge);
     setHtml('.trajectory-highlight', isEn ? EN_TEXT.aboutHighlight : ptCache.aboutHighlight);
     setText('.trajectory-period', isEn ? EN_TEXT.aboutPeriod : ptCache.aboutPeriod);
     setHtml('.trajectory-body', isEn ? EN_TEXT.aboutBodyHtml : ptCache.aboutBodyHtml);
+    setHtml('.footer-text', isEn ? EN_TEXT.footerHtml : ptCache.footerHtml);
 
     setText('.collapse-label', isEn ? EN_TEXT.sidebar.collapse : ptCache.sidebar.collapse);
     setHtml('.sidebar-role', isEn ? EN_TEXT.sidebar.role : ptCache.sidebar.role);
@@ -221,7 +324,6 @@
     });
     setText('.sidebar-meta-text', isEn ? EN_TEXT.sidebar.footer : ptCache.sidebar.footer);
 
-    // Atualiza estado visual do botão
     const toggleBtn = document.getElementById('langToggle');
     if (toggleBtn) {
       const label = toggleBtn.querySelector('#langStatus');
