@@ -275,6 +275,11 @@
 
     setText('.hero-cv-download-btn span', isEn ? EN_TEXT.cvBtn : ptCache.cvHero);
     setText('.sidebar-cv-btn span', isEn ? EN_TEXT.cvBtn : ptCache.cvSidebar);
+    document.querySelectorAll('.hero-cv-download-btn, .sidebar-cv-btn').forEach((link) => {
+      link.setAttribute('href', isEn ? 'curriculo-lucivaldo-junior-en.pdf' : 'curriculo-lucivaldo-junior.pdf');
+      link.setAttribute('download', isEn ? 'Resume_Lucivaldo_Junior_Backend_EN.pdf' : 'Curriculo_Lucivaldo_Junior_Backend.pdf');
+      link.setAttribute('title', isEn ? 'Download Resume (PDF - English)' : 'Baixar Currículo Atualizado em PDF');
+    });
 
     ['sobre', 'projetos', 'stacks', 'experiencias', 'formacoes', 'contato'].forEach((id) => {
       const sec = document.getElementById(id);
